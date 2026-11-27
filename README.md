@@ -109,7 +109,17 @@ O consumidor independente recupera o frame, exibe os metadados e salva uma image
 
 As câmeras físicas enviam dados RAW Bayer (`RG10`). O leitor utiliza `src/image_processing.py` para gerar uma imagem BGR8 visualizável, com decodificação RAW10, demosaicing, balanço de branco aproximado e correção gamma.
 
-**O RAW original permanece inalterado no SHM.** O processamento visual foi validado na IMX477; a IMX519 ainda precisa de validação visual. O tratamento não substitui uma calibração colorimétrica.
+**O RAW original permanece inalterado no SHM.** O processamento visual foi testado nas câmeras IMX477 e IMX519, incluindo inspeção de imagens recebidas pelo SHM. O tratamento não substitui uma calibração colorimétrica.
+
+## Controle de foco da IMX519
+
+Para ajustar manualmente a lente na Jetson validada:
+
+```bash
+sudo ./scripts/p4_foco_imx519.sh 200
+```
+
+O foco é independente do transporte RAW10. Consulte [os testes de foco](docs/foco-imx519.md).
 
 ## Publicação e consumo Kafka
 
