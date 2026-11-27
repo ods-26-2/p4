@@ -66,8 +66,23 @@ class VideoFileSource(VideoSource):
         sucesso, imagem = self.capture.read()
 
         if not sucesso:
-            raise StopIteration(
-                "Fim do arquivo de vídeo."
+            # Reinicia o arquivo sem reiniciar a sessão do P4.
+            if not self.capture.set(cv2.CAP_PROP_POS_FRAMES, 0):
+                raise RuntimeError(
+                    f"Não foi possível reiniciar o vídeo: {self.video_path}"
+                )
+
+            sucesso, imagem = self.capture.read()
+
+            if not sucesso:
+                raise RuntimeError(
+                    f"Falha ao reiniciar o vídeo: {self.video_path}. "
+                    "Verifique se o arquivo contém frames válidos."
+                )
+
+            print(
+                f"[P4] Vídeo reiniciado: {self.video_path}",
+                flush=True
             )
 
         timestamp_ns = time.clock_gettime_ns(

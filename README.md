@@ -121,9 +121,11 @@ sudo ./scripts/p4_foco_imx519.sh 200
 
 O foco é independente do transporte RAW10. Consulte [os testes de foco](docs/foco-imx519.md).
 
+Os arquivos MP4 são reproduzidos continuamente em loop. Ao chegar ao fim, a fonte retorna ao primeiro quadro, mantendo a sessão, a numeração crescente dos frames e o ritmo de reprodução. Para encerrar, utilize `Ctrl+C`.
+
 ## Publicação e consumo Kafka
 
-Para realizar uma demonstração com 60 frames do MP4 e Kafka ativado:
+Para transmitir um MP4 continuamente com Kafka ativado:
 
 ```bash
 ./scripts/p4_demo.sh kafka

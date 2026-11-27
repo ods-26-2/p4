@@ -49,7 +49,6 @@ case "$MODO" in
 
         if [[ "$MODO" == "kafka" ]]; then
             export P4_ATIVAR_KAFKA=true
-            export P4_FRAME_LIMIT=60
             export P4_KAFKA_BOOTSTRAP_SERVERS="${P4_KAFKA_BOOTSTRAP_SERVERS:-172.18.4.56:9092}"
         fi
         ;;
