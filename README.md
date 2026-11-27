@@ -70,7 +70,7 @@ IMX477:
 Por padrão, o script utiliza:
 
 ```text
-../videos/cars_extended.mp4
+../videos/VER5.mp4
 ```
 
 Para selecionar outro arquivo:
@@ -107,7 +107,9 @@ Vídeo MP4:
 
 O consumidor independente recupera o frame, exibe os metadados e salva uma imagem PNG.
 
-As câmeras físicas enviam dados RAW Bayer (`RG10`). A conversão para PNG acontece somente no consumidor, para visualização.
+As câmeras físicas enviam dados RAW Bayer (`RG10`). O leitor utiliza `src/image_processing.py` para gerar uma imagem BGR8 visualizável, com decodificação RAW10, demosaicing, balanço de branco aproximado e correção gamma.
+
+**O RAW original permanece inalterado no SHM.** O processamento visual foi validado na IMX477; a IMX519 ainda precisa de validação visual. O tratamento não substitui uma calibração colorimétrica.
 
 ## Publicação e consumo Kafka
 
@@ -152,7 +154,7 @@ Os pacotes SHM utilizam o protocolo `P4R1`, contendo cabeçalho JSON e bytes dos
 python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-A última bateria registrada antes da inclusão dos scripts de demonstração teve 20 testes aprovados.
+A suíte automatizada mais recente teve 24 testes aprovados, incluindo quatro testes do processamento de imagem.
 
 ## Documentação
 

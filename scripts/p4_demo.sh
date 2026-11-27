@@ -36,7 +36,7 @@ case "$MODO" in
         ;;
 
     video|kafka)
-        VIDEO="${2:-${P4_VIDEO_PATH:-$ROOT/../videos/cars_extended.mp4}}"
+        VIDEO="${2:-${P4_VIDEO_PATH:-$ROOT/../videos/VER5.mp4}}"
 
         if [[ ! -f "$VIDEO" ]]; then
             echo "Erro: video nao encontrado: $VIDEO"

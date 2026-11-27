@@ -97,17 +97,13 @@ try:
 
     elif campos["format"] == "RG10":
         import cv2
-        import numpy as np
+        from src.image_processing import raw10_to_bgr8
 
-        altura = campos["height"]
-        largura = campos["width"]
-
-        raw16 = np.frombuffer(
-            pixels, dtype="<u2"
-        ).reshape(altura, largura)
-
-        raw8 = (raw16 >> 2).astype(np.uint8)
-        imagem = cv2.cvtColor(raw8, cv2.COLOR_BayerRG2BGR)
+        imagem = raw10_to_bgr8(
+            pixels,
+            campos["width"],
+            campos["height"]
+        )
 
         destino = f"/tmp/p4_{campos['source_id']}_recebido.png"
 

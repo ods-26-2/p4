@@ -45,7 +45,7 @@ No Terminal 2:
 - Recebimento dos pixels em um processo independente.
 - Imagem gerada em `/tmp/p4_imx519_recebido.png`.
 
-O P4 transmite os dados RAW. O consumidor realiza a conversão Bayer para gerar o PNG.
+O P4 transmite os dados RAW sem processamento visual. O consumidor utiliza `src/image_processing.py` para gerar uma imagem BGR8 com correção aproximada de cores e gamma. Essa conversão foi validada visualmente na IMX477.
 
 Encerrar a câmera no Terminal 1 com `Ctrl+C`.
 
