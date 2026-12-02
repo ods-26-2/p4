@@ -111,6 +111,94 @@ As câmeras físicas enviam dados RAW Bayer (`RG10`). O leitor utiliza `src/imag
 
 **O RAW original permanece inalterado no SHM.** O processamento visual foi testado nas câmeras IMX477 e IMX519, incluindo inspeção de imagens recebidas pelo SHM. O tratamento não substitui uma calibração colorimétrica.
 
+## Integração com outros squads
+
+O P4 fornece frames e metadados para os demais
+componentes do ODS por meio de duas interfaces:
+
+- **SHM (GStreamer):** transporte dos frames e metadados.
+- **Kafka:** publicação de eventos e metadados, sem pixels.
+
+### Como iniciar o P4
+
+Na Jetson, a partir da raiz do repositório:
+
+    ./scripts/p4_demo.sh imx519
+    ./scripts/p4_demo.sh imx477
+    ./scripts/p4_demo.sh video ../videos/VER6.mp4
+
+Execute somente a fonte desejada. O produtor
+permanece ativo até ser interrompido com Ctrl+C.
+
+### Exemplo de leitura de um frame
+
+Em outro terminal da Jetson:
+
+    ./scripts/p4_ler.sh imx519
+    ./scripts/p4_ler.sh imx477
+    ./scripts/p4_ler.sh video
+
+O leitor recebe um frame, interpreta o protocolo
+P4R1, exibe metadados e salva uma imagem PNG.
+
+### Exemplo de leitura contínua
+
+O projeto também fornece um consumidor que recebe
+frames continuamente pelo SHM:
+
+    python examples/consumidor_continuo.py --fonte imx519
+
+    python examples/consumidor_continuo.py --fonte imx477
+
+    python examples/consumidor_continuo.py --fonte video
+
+Para limitar a quantidade de frames:
+
+    python examples/consumidor_continuo.py --fonte video --limite 100
+
+O consumidor disponibiliza a função
+`processar_frame(metadata, pixels)` como ponto
+de integração para os demais squads.
+
+Cada squad pode adaptar essa função para
+processar os frames conforme sua necessidade.
+
+O exemplo recebe os pixels originais do SHM,
+sem realizar processamento visual obrigatório.
+
+### Formatos recebidos
+
+| Fonte | Formato | Socket SHM |
+|---|---|---|
+| IMX519 | RG10 (RAW10) | `/tmp/p4_imx519_shm` |
+| IMX477 | RG10 (RAW10) | `/tmp/p4_imx477_shm` |
+| MP4 | BGR8 | `/tmp/p4_file_shm` |
+
+As câmeras CSI entregam frames RAW10 sem conversão
+para BGR no produtor.
+
+O arquivo `src/image_processing.py` fornece uma
+conversão de referência para visualização.
+
+### Documentação e código de referência
+
+- [Guia completo de integração](docs/integracao-consumidores.md)
+- [Consumidor contínuo](examples/consumidor_continuo.py)
+- [Leitor de um frame](scripts/p4_ler.sh)
+- [Protocolo P4R1](src/shm_protocol.py)
+- [Conversão RAW10](src/image_processing.py)
+
+**Importante:** os consumidores SHM precisam
+executar na mesma máquina que o produtor P4.
+
+Para aplicações remotas, será necessário definir
+outro mecanismo de transporte dos frames.
+
+A integração efetiva com os demais squads
+ainda depende de validação conjunta.
+
+---
+
 ## Controle de foco da IMX519
 
 Para ajustar manualmente a lente na Jetson validada:
@@ -137,7 +225,7 @@ Consultar os eventos publicados:
 ./scripts/p4_kafka_ler.sh
 ```
 
-O teste publica um evento de início de sessão e um evento por frame, totalizando 61 mensagens.
+No modo Kafka contínuo, o P4 publica um evento de início de sessão e um evento por frame. O leitor de demonstração ainda utiliza verificações históricas de 60 frames.
 
 Tópicos utilizados:
 
@@ -166,7 +254,7 @@ Os pacotes SHM utilizam o protocolo `P4R1`, contendo cabeçalho JSON e bytes dos
 python -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
-A suíte automatizada mais recente teve 24 testes aprovados, incluindo quatro testes do processamento de imagem.
+A suíte automatizada mais recente teve 25 testes aprovados, incluindo o teste de reprodução contínua de MP4.
 
 ## Documentação
 
