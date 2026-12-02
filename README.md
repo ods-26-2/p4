@@ -76,7 +76,7 @@ Por padrão, o script utiliza:
 Para selecionar outro arquivo:
 
 ```bash
-./scripts/p4_demo.sh video /caminho/para/video.mp4
+./scripts/p4_demo.sh video ~/SIS-2/videos/NOME_SQUAD.mp4
 ```
 
 As fontes são iniciadas manualmente. Utilize `Ctrl+C` para encerrar a captura.
