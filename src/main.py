@@ -138,7 +138,7 @@ def main():
             fonte = VideoFileSource(str(caminho))
 
             config = {
-                "source_id": f"file_{caminho.stem}",
+                "source_id": os.getenv("P4_FILE_SOURCE_ID") or f"file_{caminho.stem}",
                 "width": fonte.width,
                 "height": fonte.height,
                 "fps": fonte.fps,
